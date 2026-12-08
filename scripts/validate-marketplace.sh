@@ -102,7 +102,7 @@ cmp -s "$TMP_ROOT/codex-catalog.json" "$TMP_ROOT/claude-catalog.json" \
   || fail 'catalog name, version, or source differs between runtimes'
 
 jq -r '.plugins[].source.path' "$codex_catalog" | sort > "$TMP_ROOT/catalog-sources"
-# Marketplace package rootsだけをcatalog inventoryと照合する。公開playbookと内部pluginも
+# Marketplace package rootsだけをcatalog inventoryと照合する。hooksを担う内部pluginも
 # 自身のruntime manifestを持つため、再帰的なmanifest数をpackage数の代理にしない。
 find "$ROOT/plugins" -mindepth 1 -maxdepth 1 -type d | while IFS= read -r package_root; do
   relative=${package_root#"$ROOT/"}
