@@ -15,7 +15,7 @@ description: agentの記憶と案件の規約（AGENTS.mdなど）を一件ず�
 
 ## 入力
 
-棚卸しする記憶のdirectoryの絶対path（索引と本文のfileがある場所）と、対象の案件のrepositoryの絶対pathを受け取る。案件の規約は、そのrepositoryのAGENTS.md、CLAUDE.md、その配下の規約のfileから読む。昇格先を探すために、pluginのworkspaceの絶対pathも受け取る。各plugin repositoryのREADMEの「このpackageが持つ判断」の節を読んで、どの判断をどのpluginが持つかを確かめる。資料の保存先は、新しく作るMarkdownの絶対pathで受け取る。
+棚卸しする記憶のdirectoryの絶対path（索引と本文のfileがある場所）と、対象の案件のrepositoryの絶対pathを受け取る。案件の規約は、そのrepositoryのAGENTS.md、CLAUDE.md、その配下の規約のfileから読む。昇格先を探すために、pluginのworkspaceの絶対pathも受け取る。各plugin repositoryのREADMEの「このpackageが持つ判断」の節を読んで、どの判断をどのpluginが持つかを確かめる。資料の保存先は、新しく作るMarkdownの絶対pathで受け取る。従う書き方の規範の資料があれば、その絶対pathも受け取る。
 
 ## 判断基準
 
@@ -43,7 +43,7 @@ description: agentの記憶と案件の規約（AGENTS.mdなど）を一件ず�
 
 1. 記憶の索引と本文、案件の規約、各plugin repositoryのREADMEの「このpackageが持つ判断」を読む。
 2. 一件ずつ、六つの問いに答え、昇格、留める、破棄のどれかに振り分ける。索引と本文の食い違い、規約とコードの食い違いも所見として記録する。
-3. 資料を書く。先頭に振り分けの件数と、利用者がまず決めるべきこと（昇格の提案の中で影響の大きいもの、今の規約と逆を言っている記憶）を書く。続けて、振り分けごとに一件ずつ、根拠と提案先を書く。最後に未決を書く。文の書き方は、`write-doc` が公開の資料として宣言している「書くときの規範」（公開入口 `write-doc` の `references/writing-norms.md`）に従う。
+3. 資料を書く。先頭に振り分けの件数と、利用者がまず決めるべきこと（昇格の提案の中で影響の大きいもの、今の規約と逆を言っている記憶）を書く。続けて、振り分けごとに一件ずつ、根拠と提案先を書く。最後に未決を書く。文の書き方は、入力で書き方の規範を受け取ったときは、それに従う。
 4. 受け取った保存先へ保存し、読み戻して、全件が振り分けられていることを確かめる。
 
 ## 停止条件
